@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Swole Operations Center</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="24/7 threat monitoring for your gains. Connect Hevy and find out which body part is offline.">
+<meta property="og:title" content="Swole Operations Center">
+<meta property="og:description" content="24/7 threat monitoring for your gains. Which body part is offline?">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://swole-operations-center.swoleops.workers.dev/">
+<link rel="canonical" href="https://swole-operations-center.swoleops.workers.dev/">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:image" content="https://swole-operations-center.swoleops.workers.dev/share.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="touch.png">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./"><img src="logo.svg" alt="" width="52" height="52"><span>Swole Operations Center</span></a>
+  <div class="account">
+    <button id="theme" class="ghost theme" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="moon" d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500Z"/><g class="sun"><circle cx="12" cy="12" r="4.500"/><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M4.900 4.900l1.800 1.800M17.300 17.300l1.800 1.800M4.900 19.100l1.800-1.800M17.300 6.700l1.800-1.800"/></g></svg></button>
+    <label class="units">Units <select id="units"><option value="lb">lb</option><option value="kg">kg</option></select></label>
+    <button id="logout" class="ghost" hidden>Sign out</button>
+    <a id="login" class="button" href="/auth/login" hidden>Connect Hevy</a>
+  </div>
+</header>
+<p class="notice">Connect Hevy lets this app read your username, workouts and exercise list to build your tickets. It can’t change your account. Your data passes through our host, Cloudflare, to your browser, and we don’t store it on a server. <a href="privacy.html">Privacy notice</a></p>
+<p id="sample" class="sample" hidden><strong>This is a made-up example.</strong> Connect Hevy to see your own.</p>
+<p id="notice" class="notice" role="status" hidden></p>
+
+<nav class="tabs" aria-label="Views"><button id="tab-now" aria-pressed="true">Right now</button><button id="tab-years" aria-pressed="false">Year in review</button></nav>
+
+<main>
+<div id="view-years" class="queue" hidden>
+  <h1 class="h1">Year in review</h1>
+  <p id="years-msg" class="lede" role="status"></p>
+  <div id="years"></div>
+</div>
+<div id="view-now">
+  <section id="status" class="status" data-level="info" aria-labelledby="headline">
+    <div class="wrap">
+      <div class="verdict">
+        <p id="who" class="who">Checking the sensors…</p>
+        <h1 id="headline">Your gains, monitored around the clock.</h1>
+        <p id="plain" class="plain">Loading your workouts.</p>
+        <div id="level" class="threat"></div>
+        <dl id="stats" class="stats"></dl>
+        <div class="row left"><button id="share" class="button" hidden>Get the incident report</button><button id="challenge" class="ghost" hidden>Share my score</button></div>
+        <p id="share-note" class="small share-note" hidden>Your browser’s own Share button sends your score too.</p>
+      </div>
+      <figure class="map">
+        <svg id="map" viewBox="0 0 390 490" role="img" aria-label="Body map"></svg>
+        <figcaption id="watch"></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="missions-section" class="queue" aria-labelledby="missions-h">
+    <h2 id="missions-h">Weekly missions</h2>
+    <p class="lede">Finish all three to earn a Bronze badge. New ones every Monday.</p>
+    <div id="missions" class="good missions"></div>
+    <p id="uncounted" class="lede small" hidden></p>
+    <h3 id="month-h" class="h3">Monthly challenge</h3>
+    <p class="lede">Finish all three for 2 Bronze.</p>
+    <div id="challenge-list" class="good missions"></div>
+    <p id="earned" class="closed earned" role="status" hidden></p>
+    <h3 class="h3">Your badges</h3>
+    <ol id="shelf" class="shelf" aria-label="Challenge badges"></ol>
+    <button id="count-all" class="link" hidden></button>
+    <details class="how"><summary>How badges work</summary><p class="lede small">Full sets trade up by themselves: 4 Bronze make a Silver, 3 Silver a Gold, and from there 2 of each make the next. Fully Swole takes about 5 years without slipping. Your whole Hevy history counts, by the same rules. Workouts only count here if they were saved in Hevy within a day of training and lasted at least 10 minutes. Backfilled workouts still show everywhere else.</p></details>
+  </section>
+
+  <section class="queue" aria-labelledby="queue-h">
+    <h2 id="queue-h">Needs attention</h2>
+    <p class="lede">You can’t close a ticket by hand. Train, and it closes itself.</p>
+    <div id="closed"></div>
+    <div id="alerts"></div>
+  </section>
+
+  <section id="good-section" class="queue" aria-labelledby="good-h" hidden>
+    <h2 id="good-h">Going well</h2>
+    <div id="good" class="good gap"></div>
+  </section>
+
+  <section id="strength-section" class="queue" aria-labelledby="strength-h">
+    <h2 id="strength-h">Strength clearance</h2>
+    <div class="me-box"><p id="me-sum" class="lede">Add your bodyweight and who to compare with to see your level.</p>
+    <form id="me" class="me">
+      <label for="weight">Bodyweight (<span id="weight-unit">lb</span>)</label><input id="weight" type="number" inputmode="decimal" min="1" step="any" autocomplete="off">
+      <label for="sex">Compare with</label><select id="sex"><option value="">Choose</option><option value="m">Men</option><option value="f">Women</option></select>
+      <label for="age">Age (optional)</label><input id="age" type="number" inputmode="numeric" min="16" max="110" autocomplete="off">
+    </form>
+    <p class="lede small">These stay in this browser. They’re never sent to us or to Hevy.</p></div>
+    <div id="lifts" class="good"></div>
+    <p id="unlogged" class="lede small" hidden></p>
+    <div id="milestones" class="good two"></div>
+    <details class="how"><summary>How this works</summary><p class="lede small">Levels run Guest, User, Power user, Admin, Root. Best ever comes from your full Hevy history, and your level follows it. Max today is an estimate from your last 90 days (Epley formula, sets of 10 reps or fewer). Work up gradually and use safeties or a spotter. Root is the top 10% of drug-tested competitive lifters aged 18 to 35, and the other levels are 75%, 55% and 35% of it. From age 40, the bar comes down with the age factors powerlifting uses. Overhead press isn’t in that study, so its levels are a rule of thumb. <a href="https://pubmed.ncbi.nlm.nih.gov/39060209/" rel="noreferrer">See the study</a></p></details>
+  </section>
+
+  <section id="badges-section" class="queue" aria-labelledby="badges-h">
+    <h2 id="badges-h">Milestones</h2>
+    <ul id="badges" class="badges"></ul>
+  </section>
+
+  <section class="more">
+    <details><summary><h2>Recent workouts</h2></summary><ol id="log"></ol></details>
+    <details><summary><h2>How the rules work</h2></summary>
+      <p class="lede">Every joke is a real check on your real log. A muscle counts as worked if an exercise targets it, if Hevy lists it as a helper, or if the lift is known to use it, like your core in a barbell squat.</p>
+      <div id="rules"></div></details>
+  </section>
+</div>
+</main>
+
+<footer>
+  <p>An independent companion for Hevy, not operated or endorsed by Hevy. Read-only: it can’t change your account. Jokes, not medical or coaching advice.</p>
+  <p><a href="privacy.html">Privacy notice</a></p>
+</footer>
+
+<dialog id="excuse" aria-labelledby="excuse-h">
+  <form method="dialog">
+    <h2 id="excuse-h">File an excuse</h2>
+    <p id="excuse-for"></p>
+    <div id="reasons" class="reasons"></div>
+    <label for="other">Or explain yourself</label>
+    <input id="other" maxlength="90" autocomplete="off" placeholder="The rack was full of curls">
+    <div class="row"><button class="ghost" value="cancel" formnovalidate>Never mind</button><button class="button" value="file">File it</button></div>
+  </form>
+</dialog>
+<dialog id="report" aria-labelledby="report-h">
+  <h2 id="report-h">Incident report</h2>
+  <canvas id="card" width="1080" height="1350" role="img" aria-label="Incident report card"></canvas>
+  <p id="report-msg" class="lede" role="status">This card shows your score and open tickets. Nothing is posted unless you send it. The link that goes with it carries your totals.</p>
+  <div class="row"><button id="close-report" class="ghost">Close</button><button id="copy" class="ghost">Copy text</button><button id="save" class="button">Share image</button></div>
+</dialog>
+<script type="module" src="console.js"></script>
+</body>
+</html>
