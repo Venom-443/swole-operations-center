@@ -1,0 +1,16 @@
+{
+  "name": "swole-operations-center",
+  "version": "1.0.0",
+  "description": "24/7 threat monitoring for your gains. An independent companion for Hevy.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env src/node-server.js",
+    "start": "node src/node-server.js",
+    "test": "node --test",
+    "preflight": "node scripts/preflight.js",
+    "deploy": "npm run preflight && npx wrangler@4 deploy"
+  }
+}
